@@ -1,112 +1,171 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-accent: #2563eb;
-  --font-sans: 'Inter', system-ui, sans-serif;
-}
-
 @layer base {
-  body {
-    @apply m-0 p-0 overflow-hidden select-none antialiased;
-    font-family: var(--font-sans);
-    background-color: var(--bg-app);
-    color: var(--text-main);
-  }
-}
-
-@layer components {
-
-  /* ТЕМЫ: СТРОГИЕ И ПРОФЕССИОНАЛЬНЫЕ */
-  .light {
-    --bg-app: #f3f3f3;
-    --bg-sidebar: #e5e5e5;
+  :root {
+    --bg-app: #f1f5f9;
     --bg-card: #ffffff;
-    --border-mn: #d4d4d8;
-    --text-main: #18181b;
-    --text-sec: #71717a;
-    --hover-btn: #e4e4e7;
+    --bg-sidebar: #e2e8f0;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #2563eb;
+    --border: #cbd5e1;
+    --radius-lg: 1rem;
+    --radius-md: 0.5rem;
   }
 
   .dark {
-    --bg-app: #09090b;
-    /* Zinc 950 */
-    --bg-sidebar: #18181b;
-    /* Zinc 900 */
-    --bg-card: #09090b;
-    /* Card blends with bg, defined by border */
-    --border-mn: #27272a;
-    /* Zinc 800 */
-    --text-main: #f4f4f5;
-    --text-sec: #a1a1aa;
-    --hover-btn: #27272a;
+    --bg-app: #08080a;
+    --bg-card: rgba(24, 24, 27, 0.4);
+    --bg-sidebar: #0b0b0d;
+    --text-main: #fcfcfc;
+    --text-muted: #82828c;
+    --accent: #3b82f6;
+    --border: rgba(39, 39, 42, 0.5);
   }
+}
 
-  /* СТРУКТУРА */
-  .app-shell {
-    @apply flex h-screen w-screen transition-all duration-200 ease-out;
-  }
-
-  .sidebar {
-    @apply w-16 md:w-64 flex flex-col border-r border-[var(--border-mn)] bg-[var(--bg-sidebar)] transition-all;
-  }
-
-  .main-content {
-    @apply flex-1 flex flex-col bg-[var(--bg-app)] relative h-full overflow-hidden;
-  }
-
-  /* WINDOWS BUTTONS */
-  .win-controls {
-    @apply flex items-center h-8 ml-auto;
-    -webkit-app-region: no-drag;
-  }
-
-  .win-btn {
-    @apply h-8 w-12 flex items-center justify-center text-[var(--text-main)] transition-colors hover:bg-[var(--hover-btn)];
-  }
-
-  .win-btn-close:hover {
-    @apply bg-red-600 text-white;
-  }
-
-  /* КАРТОЧКИ И ЗАДАЧИ */
-  .task-item {
-    @apply bg-[var(--bg-card)] border border-[var(--border-mn)] rounded p-3 mb-2 text-sm cursor-grab active:cursor-grabbing hover:border-blue-500/50 transition-colors;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
-  }
-
-  .calendar-day {
-    @apply border-r border-b border-[var(--border-mn)] min-h-[100px] p-2 transition-colors hover:bg-[var(--hover-btn)]/30 flex flex-col gap-1;
-  }
-
-  .sidebar-link {
-    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-[var(--text-sec)] hover:bg-[var(--hover-btn)] hover:text-[var(--text-main)] transition-colors cursor-pointer;
-  }
-
-  .sidebar-link.active {
-    @apply bg-[var(--hover-btn)] text-[var(--text-main)] border-r-2 border-blue-600;
-  }
-
-  /* UTILS */
-  .drag-handle {
-    -webkit-app-region: drag;
-  }
-
-  .no-drag {
-    -webkit-app-region: no-drag;
-  }
-
-  .luxe-input {
-    @apply bg-transparent border-b border-[var(--border-mn)] py-2 text-lg w-full outline-none focus:border-blue-500 transition-colors placeholder-[var(--text-sec)];
-  }
+/* Глобальное скрытие скроллбаров */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-mn);
-  border-radius: 3px;
+@layer components {
+  .bento-card {
+    @apply border transition-all duration-300 relative overflow-hidden;
+    background: var(--bg-card);
+    border-color: var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .dark .bento-card {
+    background: linear-gradient(145deg, rgba(24, 24, 27, 0.4), rgba(12, 12, 14, 0.6));
+    backdrop-blur-xl;
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  .bento-card:hover {
+    box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.05);
+  }
+
+  .dark .bento-card:hover {
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    border-color: rgba(59, 130, 246, 0.2);
+  }
+
+  .sidebar-btn {
+    @apply flex items-center gap-3 px-3 py-2 rounded-xl transition-all cursor-pointer font-bold text-xs tracking-tight;
+    color: var(--text-muted);
+  }
+
+  .sidebar-btn.active {
+    background-color: var(--accent);
+    color: white !important;
+    box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.4);
+  }
+
+  .sidebar-btn:not(.active):hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    color: var(--text-main);
+  }
+
+  .dark .sidebar-btn:not(.active):hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+}
+
+.drag-handle {
+  -webkit-app-region: drag !important;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag !important;
+}
+
+body {
+  @apply font-sans overflow-hidden antialiased text-[13px] transition-colors duration-200;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.win-controls {
+  display: flex;
+  -webkit-app-region: no-drag !important;
+}
+
+.win-btn {
+  width: 2.5rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  color: var(--text-muted);
+}
+
+.win-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark .win-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.win-btn-close:hover {
+  background-color: #ef4444 !important;
+  color: white !important;
+}
+
+.task-card {
+  @apply p-3 px-4 rounded-xl border transition-all;
+  background-color: var(--bg-card);
+  border-color: var(--border);
+}
+
+.dark .task-card {
+  background: rgba(30, 30, 35, 0.8);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.light .task-card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.task-card span {
+  color: var(--text-main);
+  opacity: 1 !important;
+}
+
+.sticker-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.sticker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 41;
+}
+
+.sticker:active {
+  cursor: grabbing;
+}
+
+.tag-badge {
+  @apply px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-widest;
+}
+
+.online-indicator {
+  @apply w-2 h-2 rounded-full border-2 border-white;
 }
