@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #2563eb;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-hidden select-none antialiased;
+    font-family: var(--font-sans);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+  }
+}
+
+@layer components {
+
+  /* ТЕМЫ: СТРОГИЕ И ПРОФЕССИОНАЛЬНЫЕ */
+  .light {
+    --bg-app: #f3f3f3;
+    --bg-sidebar: #e5e5e5;
+    --bg-card: #ffffff;
+    --border-mn: #d4d4d8;
+    --text-main: #18181b;
+    --text-sec: #71717a;
+    --hover-btn: #e4e4e7;
+  }
+
+  .dark {
+    --bg-app: #09090b;
+    /* Zinc 950 */
+    --bg-sidebar: #18181b;
+    /* Zinc 900 */
+    --bg-card: #09090b;
+    /* Card blends with bg, defined by border */
+    --border-mn: #27272a;
+    /* Zinc 800 */
+    --text-main: #f4f4f5;
+    --text-sec: #a1a1aa;
+    --hover-btn: #27272a;
+  }
+
+  /* СТРУКТУРА */
+  .app-shell {
+    @apply flex h-screen w-screen transition-all duration-200 ease-out;
+  }
+
+  .sidebar {
+    @apply w-16 md:w-64 flex flex-col border-r border-[var(--border-mn)] bg-[var(--bg-sidebar)] transition-all;
+  }
+
+  .main-content {
+    @apply flex-1 flex flex-col bg-[var(--bg-app)] relative h-full overflow-hidden;
+  }
+
+  /* WINDOWS BUTTONS */
+  .win-controls {
+    @apply flex items-center h-8 ml-auto;
+    -webkit-app-region: no-drag;
+  }
+
+  .win-btn {
+    @apply h-8 w-12 flex items-center justify-center text-[var(--text-main)] transition-colors hover:bg-[var(--hover-btn)];
+  }
+
+  .win-btn-close:hover {
+    @apply bg-red-600 text-white;
+  }
+
+  /* КАРТОЧКИ И ЗАДАЧИ */
+  .task-item {
+    @apply bg-[var(--bg-card)] border border-[var(--border-mn)] rounded p-3 mb-2 text-sm cursor-grab active:cursor-grabbing hover:border-blue-500/50 transition-colors;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .calendar-day {
+    @apply border-r border-b border-[var(--border-mn)] min-h-[100px] p-2 transition-colors hover:bg-[var(--hover-btn)]/30 flex flex-col gap-1;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-[var(--text-sec)] hover:bg-[var(--hover-btn)] hover:text-[var(--text-main)] transition-colors cursor-pointer;
+  }
+
+  .sidebar-link.active {
+    @apply bg-[var(--hover-btn)] text-[var(--text-main)] border-r-2 border-blue-600;
+  }
+
+  /* UTILS */
+  .drag-handle {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .luxe-input {
+    @apply bg-transparent border-b border-[var(--border-mn)] py-2 text-lg w-full outline-none focus:border-blue-500 transition-colors placeholder-[var(--text-sec)];
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-mn);
+  border-radius: 3px;
+}

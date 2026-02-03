@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #0f0f1a;
+  --color-bg-card: rgba(30, 30, 50, 0.6);
+  --color-accent: #8b5cf6;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white m-0 p-0 overflow-hidden h-screen font-sans;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(30, 30, 50, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300;
+  }
+
+  .glass-hover:hover {
+    background: rgba(40, 40, 70, 0.8);
+    @apply border-accent;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide {
+  animation: slideIn 0.4s ease-out forwards;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
